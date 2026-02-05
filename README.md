@@ -2,19 +2,24 @@
 <img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
 </div>
 
-# Run and deploy your AI Studio app
+# NovaBuild AI Studio
 
-This contains everything you need to run your app locally.
-
-View your app in AI Studio: https://ai.studio/apps/drive/1e7E3ZumAjNZuKMFQCJMJThLB0rXt6QpR
+NovaBuild AI Studio is an offline-first, prompt-to-product builder that generates complete web apps (frontend, backend, database schema, and docs) from a single prompt. It includes user authentication, credit-based usage, admin governance, and local publishing.
 
 ## Run Locally
 
-**Prerequisites:**  Node.js
-
+**Prerequisites:** Node.js 18+
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
+2. Start the app:
    `npm run dev`
+
+## Demo Accounts
+
+- Admin: `Alimain7@gmail.com / ali123456789`
+- Demo User: `demo@novabuild.ai / demo1234`
+
+## Documentation
+
+See [`PRODUCT_DOCS.md`](PRODUCT_DOCS.md) for the PRD, architecture diagram, database design, and roadmap.
