@@ -1,0 +1,34 @@
+{
+  "users": [
+    {
+      "name": "Demo Creator",
+      "email": "demo@novabuild.ai",
+      "credits": 100,
+      "role": "user",
+      "status": "active"
+    },
+    {
+      "name": "Admin",
+      "email": "Alimain7@gmail.com",
+      "role": "admin",
+      "status": "active"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Startup Landing Builder",
+      "prompt": "Generate a SaaS landing page with hero, pricing, and testimonials.",
+      "status": "generated",
+      "pages": ["Home", "About", "Contact", "Login", "Signup", "Dashboard"],
+      "stack": {
+        "frontend": "React + Tailwind",
+        "backend": "Node.js + Express",
+        "database": "SQLite"
+      }
+    }
+  ],
+  "creditRules": {
+    "newUserCredits": 100,
+    "generationCost": 50
+  }
+}
