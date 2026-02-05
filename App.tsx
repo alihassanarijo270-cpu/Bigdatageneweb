@@ -38,6 +38,24 @@ const App: React.FC = () => {
     setFields(fields.filter(f => f.id !== id));
   };
 
+  const handleLoadRealisticTemplate = () => {
+    setFields([
+      { id: crypto.randomUUID(), name: 'Customer ID', type: FieldType.UUID },
+      { id: crypto.randomUUID(), name: 'First Name', type: FieldType.FIRST_NAME },
+      { id: crypto.randomUUID(), name: 'Last Name', type: FieldType.LAST_NAME },
+      { id: crypto.randomUUID(), name: 'Email', type: FieldType.EMAIL },
+      { id: crypto.randomUUID(), name: 'Phone', type: FieldType.PHONE },
+      { id: crypto.randomUUID(), name: 'Job Title', type: FieldType.JOB_TITLE },
+      { id: crypto.randomUUID(), name: 'Company', type: FieldType.COMPANY },
+      { id: crypto.randomUUID(), name: 'Address', type: FieldType.ADDRESS },
+      { id: crypto.randomUUID(), name: 'City', type: FieldType.CITY },
+      { id: crypto.randomUUID(), name: 'State', type: FieldType.STATE },
+      { id: crypto.randomUUID(), name: 'Zip Code', type: FieldType.ZIP },
+      { id: crypto.randomUUID(), name: 'Country', type: FieldType.COUNTRY },
+      { id: crypto.randomUUID(), name: 'Created At', type: FieldType.DATE },
+    ]);
+  };
+
   const handleUpdateField = (id: string, updates: Partial<DataField>) => {
     setFields(fields.map(f => f.id === id ? { ...f, ...updates } : f));
   };
@@ -73,7 +91,7 @@ const App: React.FC = () => {
     try {
       const blob = await bulkGenerate(fields, rowCount, (current) => {
         setProgress(prev => ({ ...prev, current }));
-      });
+      }, format);
 
       setProgress(prev => ({ ...prev, status: 'downloading' }));
 
@@ -166,13 +184,22 @@ const App: React.FC = () => {
                 <i className="fa-solid fa-table-columns text-emerald-400"></i>
                 Dataset Fields
               </h2>
-              <button 
-                onClick={handleAddField}
-                disabled={isGenerating}
-                className="text-emerald-400 hover:text-emerald-300 font-medium flex items-center gap-1 text-sm"
-              >
-                <i className="fa-solid fa-plus"></i> Add Field
-              </button>
+              <div className="flex flex-wrap gap-3">
+                <button 
+                  onClick={handleLoadRealisticTemplate}
+                  disabled={isGenerating}
+                  className="text-sky-300 hover:text-sky-200 font-medium flex items-center gap-1 text-sm"
+                >
+                  <i className="fa-solid fa-user-check"></i> Realistic People Template
+                </button>
+                <button 
+                  onClick={handleAddField}
+                  disabled={isGenerating}
+                  className="text-emerald-400 hover:text-emerald-300 font-medium flex items-center gap-1 text-sm"
+                >
+                  <i className="fa-solid fa-plus"></i> Add Field
+                </button>
+              </div>
             </div>
             
             <div className="space-y-3 max-h-[500px] overflow-y-auto pr-2">
